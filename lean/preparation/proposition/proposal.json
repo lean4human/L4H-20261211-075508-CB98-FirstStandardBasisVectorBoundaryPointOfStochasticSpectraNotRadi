@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathrm{SL}_1^n$ be the set of $x\\in\\mathbb C^n$ with $x_0=1$ that are ordered spectra (eigenvalues with algebraic multiplicity) of real entrywise-nonnegative $n\\times n$ matrices with row sums 1. Call $x$ radially extremal ($x\\in E_n$) if $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$ for all real $\\alpha>1$. For every $n\\ge2$, the point $(1,0,\\dots,0)$ lies in the boundary of $\\mathrm{SL}_1^n$, taken either in $\\mathbb C^n$ or in $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$, but is not in $E_n$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- A (row-)stochastic real matrix: nonnegative entries, every row sum equal to `1`. -/\ndef IsStochastic {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, 0 ≤ A i j) ∧ ∀ i, ∑ j, A i j = 1\n\n/-- Source symbol `SL_1^n`: ordered spectra `x = (x_0, …, x_{n-1})` (eigenvalues listed\nwith algebraic multiplicity) of stochastic `n × n` real matrices, with `x_0 = 1`. -/\ndef SL1 (n : ℕ) : Set (Fin n → ℂ) :=\n  {x | (∀ k : Fin n, k.val = 0 → x k = 1) ∧\n    ∃ A : Matrix (Fin n) (Fin n) ℝ, IsStochastic A ∧\n      (A.map (algebraMap ℝ ℂ)).charpoly = ∏ k, (Polynomial.X - Polynomial.C (x k))}\n\n/-- `(1, α x_1, …, α x_{n-1})`. -/\ndef radialScale {n : ℕ} (α : ℝ) (x : Fin n → ℂ) : Fin n → ℂ :=\n  fun k => if k.val = 0 then 1 else (α : ℂ) * x k\n\n/-- Source: `x ∈ E_n` means `(1, α x_1, …, α x_{n-1}) ∉ SL_1^n` for all `α > 1`. -/\ndef IsRadExtremal {n : ℕ} (x : Fin n → ℂ) : Prop :=\n  ∀ α : ℝ, 1 < α → radialScale α x ∉ SL1 n\n\n/-- The complex affine space `H_n^ℂ = {x ∈ ℂⁿ : x_0 = 1}` with the subspace topology. -/\ndef HnC (n : ℕ) : Set (Fin n → ℂ) := {x | ∀ k : Fin n, k.val = 0 → x k = 1}\n\n/-- Corollary 6 (Ma–Zhang): `(1,0,…,0) ∈ ∂SL_1^n \\ E_n` for `n ≥ 2`, with the boundary taken\nin `ℂⁿ` and also relative to `H_n^ℂ`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let x : Fin n → ℂ := fun k => if k.val = 0 then 1 else 0\n    x ∈ frontier (SL1 n) ∧\n    (∃ hx : x ∈ HnC n,\n      (⟨x, hx⟩ : HnC n) ∈ frontier ((Subtype.val : HnC n → Fin n → ℂ) ⁻¹' SL1 n)) ∧\n    ¬ IsRadExtremal x\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-b4d52a31579c501547ead22ce31c7d515bedafe8",
+  "reading": {
+    "en": {
+      "contribution": "The point with first coordinate one and all other coordinates zero is the spectrum of the stochastic matrix whose entries all equal the reciprocal of the dimension, and scaling its zero entries by any real factor greater than one leaves it unchanged and still in the set of ordered stochastic spectra with leading entry one, so it is not radially extremal. The note also shows that it lies in the boundary of that set under both boundary conventions.",
+      "credit": "Haobo Ma and Wenlin Zhang (this note). It concerns Conjecture 9.2 of Johnson and Paparella (Trans. AMS 2025, arXiv:2409.07682v4, p. 27).",
+      "motivation": "Johnson and Paparella conjecture (Conjecture 9.2) that boundary points of this set are radially extremal. This shows the conjecture fails when the boundary is taken in the complex Euclidean ambient space, the convention used in their proof of Theorem 3.17.",
+      "statement": "Let $\\mathrm{SL}_1^n$ be the set of $x\\in\\mathbb C^n$ with $x_0=1$ that are ordered spectra (eigenvalues with algebraic multiplicity) of real entrywise-nonnegative $n\\times n$ matrices with row sums 1. Call $x$ radially extremal ($x\\in E_n$) if $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$ for all real $\\alpha>1$. For every $n\\ge2$, the point $(1,0,\\dots,0)$ lies in the boundary of $\\mathrm{SL}_1^n$, taken either in $\\mathbb C^n$ or in $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$, but is not in $E_n$.",
+      "title": "First standard basis vector: boundary point of stochastic spectra, not radially extremal"
+    },
+    "zh": {
+      "contribution": "第一个坐标为一、其余坐标为零的点,是所有元素均等于维数倒数的随机矩阵的谱;将其零分量乘以任意大于一的实数后点不变,且仍属于首项为一的随机矩阵有序谱集,故它不是径向极端点。本文还证明了在两种边界约定下它都位于该集合的边界上。",
+      "credit": "Haobo Ma 与 Wenlin Zhang(本文)。涉及 Johnson 与 Paparella 的猜想 9.2(Trans. AMS 2025,arXiv:2409.07682v4,第 27 页)。",
+      "motivation": "Johnson 与 Paparella 猜想(猜想 9.2)该集合的边界点都是径向极端的。此结果表明,当边界取在复欧氏环境空间中(其定理 3.17 证明所用的约定)时该猜想不成立。",
+      "statement": "设 $\\mathrm{SL}_1^n$ 为满足 $x_0=1$ 的 $x\\in\\mathbb C^n$ 的集合,这些 $x$ 是某个元素非负实、行和为 1 的 $n\\times n$ 矩阵的有序谱(含代数重数的特征值)。称 $x$ 径向极端($x\\in E_n$),若对所有实数 $\\alpha>1$ 都有 $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$。对每个 $n\\ge2$,点 $(1,0,\\dots,0)$ 属于 $\\mathrm{SL}_1^n$ 的边界(无论边界取在 $\\mathbb C^n$ 中还是 $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$ 中),但不属于 $E_n$。",
+      "title": "第一个标准基向量:随机矩阵谱集的非径向极端边界点"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-075508-CB98-FirstStandardBasisVectorBoundaryPointOfStochasticSpectraNotRadi",
+  "review_scope": {
+    "boundary_cases": "$n=1$ excluded by the source. Consequence for Conjecture 9.2 is stated for $n>3$ (not encoded separately; it is the instance of this point).",
+    "correspondence": {
+      "conclusion": "$(1,0,\\dots,0)\\in\\partial\\mathrm{SL}_1^n\\setminus E_n$ for both boundary conventions (in $H_n^{\\mathbb C}$ and in $\\mathbb C^n$).",
+      "correspondence": "`SL1 n` encodes ordered spectra of real stochastic matrices with first coordinate 1 by requiring charpoly = ∏_k (X - C x_k), which is exactly 'x lists the spectrum with multiplicity in some order'. `IsRadExtremal` copies the source's defining clause of E_n word for word, using `radialScale`. The target asserts that x=(1,0,…,0) lies in the frontier of SL_1^n in ℂ^n and also in the frontier relative to H_n^ℂ with the subspace topology, and that x ∉ E_n, all for n ≥ 2. These are exactly the source's two boundary conventions and its range of n. The statement is true and not vacuous: x is the spectrum of e_n e_n^T/n, and nonreal-trace perturbations show it is a boundary point.",
+      "definitions": "Stochastic matrix: real $n\\times n$, entrywise nonnegative, row sums 1. $\\mathrm{SL}_1^n$: ordered spectra $x=(x_0,\\dots,x_{n-1})\\in\\mathbb C^n$ (eigenvalues listed with algebraic multiplicity) of stochastic matrices, with $x_0=1$. $x\\in E_n$ iff $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$ for all real $\\alpha>1$. $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$ with subspace topology.",
+      "hypotheses": "$n\\ge2$.",
+      "reviewer": "site-review-gHTvCW-hiqPoL-wxxkHlL-JDZ_n0GHbjZboGAfXqnfY",
+      "scope": "Original curated target direct-77b11d96900910fd822e6e9c / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $\\mathrm{SL}_1^n$ be the set of $x\\in\\mathbb C^n$ with $x_0=1$ that are ordered spectra (eigenvalues with algebraic multiplicity) of real entrywise-nonnegative $n\\times n$ matrices with row sums 1. Call $x$ radially extremal ($x\\in E_n$) if $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$ for all real $\\alpha>1$. For every $n\\ge2$, the point $(1,0,\\dots,0)$ lies in the boundary of $\\mathrm{SL}_1^n$, taken either in $\\mathbb C^n$ or in $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$, but is not in $E_n$."
+    },
+    "dependencies": "Real matrices have real trace; spectrum of $e_ne_n^T/n$ is $(1,0,\\dots,0)$.",
+    "domains": "$n\\in\\mathbb N$, $n\\ge2$; $x\\in\\mathbb C^n$; $\\alpha\\in\\mathbb R$.",
+    "nonvacuity": "$x$ is realized by the stochastic matrix $e_ne_n^T/n$; any $\\alpha>1$ (e.g. $\\alpha=2$) leaves $x$ unchanged.",
+    "preparer": "site-publication-b4d52a31579c501547ead22ce31c7d515bedafe8",
+    "reviewer": "site-review-gHTvCW-hiqPoL-wxxkHlL-JDZ_n0GHbjZboGAfXqnfY",
+    "source_sha256": "e2158713ca07e37f71f425030ed245c895bc8185c0471021f8246a3c397ea6e6",
+    "target_digest": "7c8961af26c4f8bd493f95c304f20f8c333022063a4c392f78b15bf4d68bdba9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 324–334",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang (this note). It concerns Conjecture 9.2 of Johnson and Paparella (Trans. AMS 2025, arXiv:2409.07682v4, p. 27).",
+    "revision": "b4d52a31579c501547ead22ce31c7d515bedafe8",
+    "sha256": "e2158713ca07e37f71f425030ed245c895bc8185c0471021f8246a3c397ea6e6"
+  },
+  "source_digest": "e2158713ca07e37f71f425030ed245c895bc8185c0471021f8246a3c397ea6e6",
+  "sources": {
+    "README.md": {
+      "sha256": "e2158713ca07e37f71f425030ed245c895bc8185c0471021f8246a3c397ea6e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A (row-)stochastic real matrix: nonnegative entries, every row sum equal to `1`. -/\ndef IsStochastic {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  (∀ i j, 0 ≤ A i j) ∧ ∀ i, ∑ j, A i j = 1\n\n/-- Source symbol `SL_1^n`: ordered spectra `x = (x_0, …, x_{n-1})` (eigenvalues listed\nwith algebraic multiplicity) of stochastic `n × n` real matrices, with `x_0 = 1`. -/\ndef SL1 (n : ℕ) : Set (Fin n → ℂ) :=\n  {x | (∀ k : Fin n, k.val = 0 → x k = 1) ∧\n    ∃ A : Matrix (Fin n) (Fin n) ℝ, IsStochastic A ∧\n      (A.map (algebraMap ℝ ℂ)).charpoly = ∏ k, (Polynomial.X - Polynomial.C (x k))}\n\n/-- `(1, α x_1, …, α x_{n-1})`. -/\ndef radialScale {n : ℕ} (α : ℝ) (x : Fin n → ℂ) : Fin n → ℂ :=\n  fun k => if k.val = 0 then 1 else (α : ℂ) * x k\n\n/-- Source: `x ∈ E_n` means `(1, α x_1, …, α x_{n-1}) ∉ SL_1^n` for all `α > 1`. -/\ndef IsRadExtremal {n : ℕ} (x : Fin n → ℂ) : Prop :=\n  ∀ α : ℝ, 1 < α → radialScale α x ∉ SL1 n\n\n/-- The complex affine space `H_n^ℂ = {x ∈ ℂⁿ : x_0 = 1}` with the subspace topology. -/\ndef HnC (n : ℕ) : Set (Fin n → ℂ) := {x | ∀ k : Fin n, k.val = 0 → x k = 1}\n\n/-- Corollary 6 (Ma–Zhang): `(1,0,…,0) ∈ ∂SL_1^n \\ E_n` for `n ≥ 2`, with the boundary taken\nin `ℂⁿ` and also relative to `H_n^ℂ`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    let x : Fin n → ℂ := fun k => if k.val = 0 then 1 else 0\n    x ∈ frontier (SL1 n) ∧\n    (∃ hx : x ∈ HnC n,\n      (⟨x, hx⟩ : HnC n) ∈ frontier ((Subtype.val : HnC n → Fin n → ℂ) ⁻¹' SL1 n)) ∧\n    ¬ IsRadExtremal x\n",
+    "state": "preparing",
+    "target_digest": "7c8961af26c4f8bd493f95c304f20f8c333022063a4c392f78b15bf4d68bdba9"
+  },
+  "target_id": "proposition"
+}
