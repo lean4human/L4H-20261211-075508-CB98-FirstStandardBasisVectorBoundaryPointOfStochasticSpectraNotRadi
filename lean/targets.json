@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075508-CB98-FirstStandardBasisVectorBoundaryPointOfStochasticSpectraNotRadi",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{SL}_1^n$ be the set of $x\\in\\mathbb C^n$ with $x_0=1$ that are ordered spectra (eigenvalues with algebraic multiplicity) of real entrywise-nonnegative $n\\times n$ matrices with row sums 1. Call $x$ radially extremal ($x\\in E_n$) if $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$ for all real $\\alpha>1$. For every $n\\ge2$, the point $(1,0,\\dots,0)$ lies in the boundary of $\\mathrm{SL}_1^n$, taken either in $\\mathbb C^n$ or in $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$, but is not in $E_n$.",
+          "title": "First standard basis vector: boundary point of stochastic spectra, not radially extremal",
+          "value": "Johnson and Paparella conjecture (Conjecture 9.2) that boundary points of this set are radially extremal. This shows the conjecture fails when the boundary is taken in the complex Euclidean ambient space, the convention used in their proof of Theorem 3.17.\n\nThe point with first coordinate one and all other coordinates zero is the spectrum of the stochastic matrix whose entries all equal the reciprocal of the dimension, and scaling its zero entries by any real factor greater than one leaves it unchanged and still in the set of ordered stochastic spectra with leading entry one, so it is not radially extremal. The note also shows that it lies in the boundary of that set under both boundary conventions."
+        },
+        "zh": {
+          "statement": "设 $\\mathrm{SL}_1^n$ 为满足 $x_0=1$ 的 $x\\in\\mathbb C^n$ 的集合,这些 $x$ 是某个元素非负实、行和为 1 的 $n\\times n$ 矩阵的有序谱(含代数重数的特征值)。称 $x$ 径向极端($x\\in E_n$),若对所有实数 $\\alpha>1$ 都有 $(1,\\alpha x_1,\\dots,\\alpha x_{n-1})\\notin\\mathrm{SL}_1^n$。对每个 $n\\ge2$,点 $(1,0,\\dots,0)$ 属于 $\\mathrm{SL}_1^n$ 的边界(无论边界取在 $\\mathbb C^n$ 中还是 $H_n^{\\mathbb C}=\\{x\\in\\mathbb C^n:x_0=1\\}$ 中),但不属于 $E_n$。",
+          "title": "第一个标准基向量:随机矩阵谱集的非径向极端边界点",
+          "value": "Johnson 与 Paparella 猜想(猜想 9.2)该集合的边界点都是径向极端的。此结果表明,当边界取在复欧氏环境空间中(其定理 3.17 证明所用的约定)时该猜想不成立。\n\n第一个坐标为一、其余坐标为零的点,是所有元素均等于维数倒数的随机矩阵的谱;将其零分量乘以任意大于一的实数后点不变,且仍属于首项为一的随机矩阵有序谱集,故它不是径向极端点。本文还证明了在两种边界约定下它都位于该集合的边界上。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 324–334",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this note). It concerns Conjecture 9.2 of Johnson and Paparella (Trans. AMS 2025, arXiv:2409.07682v4, p. 27).",
+        "revision": "b4d52a31579c501547ead22ce31c7d515bedafe8",
+        "sha256": "e2158713ca07e37f71f425030ed245c895bc8185c0471021f8246a3c397ea6e6"
+      },
+      "state": "preparing",
+      "target_digest": "7c8961af26c4f8bd493f95c304f20f8c333022063a4c392f78b15bf4d68bdba9"
+    }
+  }
 }
